@@ -95,4 +95,4 @@ Entries under "My review" record my own review.
   and one setting now controls both dbt and MetricFlow.
 
 **My review**
-- [ ] Not reviewed yet
+- [x] Reviewed. No changes.
