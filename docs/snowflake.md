@@ -1,6 +1,6 @@
 # Run on Snowflake
 
-DuckDB is the default and needs none of this. Steps 1-4 are one-time setup. **Steps 6 and 7 use credits.**
+DuckDB is the default and needs none of this. Steps 1-4 are one-time setup. **Steps 6-8 use credits.**
 
 **Expected cost: well under 1 credit.** This is an estimate, not a measurement. An X-Small warehouse uses
 1 credit per hour of running time, billed by the second with a 60-second minimum per start
@@ -55,7 +55,17 @@ this project's warehouse at 5 credits.
    uv run --env-file .env dbt build --project-dir dbt --profiles-dir dbt --target snowflake
    ```
 
-   Expect the same last line as on DuckDB: `PASS=96 WARN=0 ERROR=0 SKIP=0`.
+   Expect the same last line as on DuckDB: `PASS=98 WARN=0 ERROR=0 SKIP=0`.
+
+8. **Query the metrics** *(uses credits)*. If your `.env` is from before the semantic layer, first copy the three
+   `DBT_` lines from `.env.example` into it.
+
+   ```bash
+   uv run --env-file .env mf query --metrics current_spending_per_pupil,federal_revenue_share --group-by metric_time__year --order metric_time__year
+   ```
+
+   FY2024 should show 17,619 per pupil and a federal share of 0.116. To go back to DuckDB, build with
+   `duckdb.env` first, because `mf` uses the last build.
 
 To check what was used, run this in Snowsight:
 

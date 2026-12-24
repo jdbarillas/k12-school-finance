@@ -14,6 +14,8 @@ select
     finance.district_year_id,
     finance.nces_district_id,
     finance.fiscal_year,
+    -- MetricFlow needs a date. January 1 stands for the whole fiscal year: FY2024 is 2024-01-01.
+    cast(cast(finance.fiscal_year as varchar) || '-01-01' as date) as fiscal_year_date,
 
     finance.enrollment,
 

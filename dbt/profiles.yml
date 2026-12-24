@@ -1,6 +1,7 @@
 # No secrets here. Snowflake settings come from environment variables; see .env.example.
 k12_school_finance:
-  target: duckdb
+  # MetricFlow has no --target option, so this setting picks the database for it as well as for dbt.
+  target: "{{ env_var('DBT_TARGET', 'duckdb') }}"
   outputs:
     duckdb:
       type: duckdb

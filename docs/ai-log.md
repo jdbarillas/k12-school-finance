@@ -78,3 +78,21 @@ Entries under "My review" record my own review.
 
 **My review**
 - [x] Reviewed. No changes. 
+
+## 2026-12-24: Milestone 4 (semantic layer)
+
+**Delegated**
+- The metric definitions in dbt, their checks and the metric dictionary
+
+**What I decided**
+- Revenue shares leave out payments between school systems
+- Instruction share divides by all current spending
+- Added per-pupil growth. Left out revenue per pupil and debt per pupil
+
+**What the assistant got wrong, and how it was caught**
+- It first used a yearly calendar table. MetricFlow rejected it and needs a daily one.
+- It set up metric queries without a way to choose the database. A rehearsal on the Snowflake emulator failed,
+  and one setting now controls both dbt and MetricFlow.
+
+**My review**
+- [x] Reviewed. No changes.
