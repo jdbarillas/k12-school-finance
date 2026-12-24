@@ -59,3 +59,22 @@ Entries under "My review" record my own review.
 **Delegated**
 - Working out how Census calculates per-pupil spending and state totals. The assistant tested formulas from the
   Census documentation against Census's published figures.
+
+## 2026-12-24: Milestone 3 (marts and reconciliation)
+
+**Delegated**
+- The all-items ingestion, marts, contracts, reconciliation and their tests
+
+**What I decided**
+- Per-pupil spending uses Census's definition, and systems with no students count in state figures
+- SAIPE poverty estimates pair with the year the school year began
+- State totals must match within 0.1%, with a written list of exceptions
+
+**What the assistant got wrong, and how it was caught**
+- It had blamed Census for differences in Colorado, Mississippi, Kansas and Louisiana. While adding the new
+  file it noticed two editions that disagreed, compared file dates and Census's errata notes, and found we were
+  reading outdated files. With the corrected ones, all of those differences disappeared.
+- When I chose the tolerance, the question listed those four states as known exceptions. Only Nebraska is left.
+
+**My review**
+- [ ] Not reviewed yet

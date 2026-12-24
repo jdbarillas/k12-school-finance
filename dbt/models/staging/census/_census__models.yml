@@ -5,7 +5,7 @@ models:
       including service agencies and systems that run no schools. Precise to the nearest thousand.
     columns:
       - name: district_year_id
-        description: Fiscal year and Census district ID. One row per school system and fiscal year.
+        description: Fiscal year and NCES district ID. One row per school system and fiscal year.
         data_tests: [unique, not_null]
       - name: nces_district_id
         description: >
@@ -48,6 +48,26 @@ models:
           - not_null
           - accepted_values:
               arguments: {values: ['R', 'S', 'A', 'I', 'M', 'N']}
+
+  - name: stg_census__district_items
+    description: >
+      Spending detail that only the all-items file has, in whole dollars. Needed for Census's per-pupil
+      definition and to match published state expenditure.
+    columns:
+      - name: district_year_id
+        data_tests: [unique, not_null]
+      - name: nonelementary_secondary_spending
+        description: Community services, adult education and similar programs (NONELSEC). Part of current spending.
+        data_tests: [not_null]
+      - name: payments_to_private_schools
+        description: V91. Part of current spending.
+        data_tests: [not_null]
+      - name: payments_to_charter_schools
+        description: V92. Part of current spending.
+        data_tests: [not_null]
+      - name: payments_to_other_school_systems
+        description: Q11. Published state totals leave these out, to avoid counting the money twice.
+        data_tests: [not_null]
 
   - name: stg_census__state_totals
     description: >

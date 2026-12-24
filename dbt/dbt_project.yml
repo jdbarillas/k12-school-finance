@@ -9,6 +9,8 @@ flags:
   send_anonymous_usage_stats: false
 
 vars:
+  # Largest allowed gap between summed districts and the published state total: 0.1%.
+  reconciliation_tolerance: 0.001
   # DuckDB reads raw Parquet from here, relative to the repo root. Snowflake ignores it.
   raw_data_dir: data/raw
 
@@ -20,6 +22,11 @@ models:
     intermediate:
       +materialized: view
       +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+      # A contract makes the build fail if a mart's columns or types differ from its YAML.
+      +contract: {enforced: true}
 
 seeds:
   k12_school_finance:

@@ -1,0 +1,203 @@
+# The contract on each mart covers every column's name and type. See dbt_project.yml.
+models:
+  - name: dim_district
+    description: >
+      One row per school district in the Census finance survey, described as of its latest year there.
+      Earlier names and locales are not kept.
+    columns:
+      - name: nces_district_id
+        data_type: varchar
+        description: NCES ID.
+        constraints: [{type: not_null}]
+        data_tests: [unique]
+      - name: district_name
+        data_type: varchar
+        constraints: [{type: not_null}]
+      - name: state_fips
+        data_type: varchar
+        constraints: [{type: not_null}]
+      - name: state_abbreviation
+        data_type: varchar
+        constraints: [{type: not_null}]
+      - name: state_name
+        data_type: varchar
+        constraints: [{type: not_null}]
+      - name: county_fips
+        data_type: varchar
+        description: County of the district office. It can be in another state.
+      - name: school_level
+        data_type: varchar
+        description: Null for districts last seen before FY2022.
+      - name: agency_type
+        data_type: varchar
+        description: Null where the district is not in the NCES directory.
+      - name: locale
+        data_type: varchar
+        description: NCES locale, such as "Rural, remote".
+      - name: latitude
+        data_type: double precision
+      - name: longitude
+        data_type: double precision
+      - name: first_fiscal_year
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: last_fiscal_year
+        data_type: integer
+        constraints: [{type: not_null}]
+
+  - name: fct_district_finance
+    description: >
+      One row per district and fiscal year. Whole dollars, precise to the nearest thousand, not adjusted for
+      inflation or regional prices. Includes service agencies and systems with no students.
+    columns:
+      - name: district_year_id
+        data_type: varchar
+        description: Fiscal year and NCES district ID.
+        constraints: [{type: not_null}]
+        data_tests: [unique]
+      - name: nces_district_id
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_district'), field: nces_district_id}
+      - name: fiscal_year
+        data_type: integer
+        description: Year the fiscal year ends.
+        constraints: [{type: not_null}]
+      - name: enrollment
+        data_type: bigint
+        description: Fall enrollment. Null where Census flags it missing or not applicable.
+      - name: total_revenue
+        data_type: bigint
+        description: Includes revenue from other school systems. Subtract that before adding districts together.
+        constraints: [{type: not_null}]
+      - name: federal_revenue
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: state_revenue
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: local_revenue
+        data_type: bigint
+        description: Includes revenue from other school systems.
+        constraints: [{type: not_null}]
+      - name: revenue_from_other_school_systems
+        data_type: bigint
+        description: Counted twice if districts are added together without removing it.
+        constraints: [{type: not_null}]
+      - name: property_tax_revenue
+        data_type: bigint
+        description: Understated for districts funded through a parent government, which report that money as a contribution.
+        constraints: [{type: not_null}]
+      - name: total_expenditure
+        data_type: bigint
+        description: Includes payments to other school systems. Subtract them before adding districts together.
+        constraints: [{type: not_null}]
+      - name: current_spending
+        data_type: bigint
+        description: Day-to-day spending. Excludes capital outlay and interest.
+        constraints: [{type: not_null}]
+      - name: instruction_spending
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: support_services_spending
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: capital_outlay
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: interest_on_debt
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: payments_to_other_school_systems
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: long_term_debt_outstanding
+        data_type: bigint
+        constraints: [{type: not_null}]
+      - name: current_spending_for_per_pupil
+        data_type: bigint
+        description: Current spending minus nonelementary-secondary programs and payments to private and charter schools.
+        constraints: [{type: not_null}]
+      - name: current_spending_per_pupil
+        data_type: decimal(18, 2)
+        description: Census's definition. Null without students, and very large in districts with few students. Do not average it.
+      - name: school_age_population
+        data_type: bigint
+        description: SAIPE residents aged 5-17 in the year the school year began. Null where SAIPE has no estimate.
+      - name: school_age_population_in_poverty
+        data_type: bigint
+        description: SAIPE estimate, less reliable for small districts.
+
+  - name: fct_district_enrollment_race
+    description: >
+      Fall enrollment by race, one row per district, fiscal year and race, for districts in the finance survey.
+    columns:
+      - name: district_year_race_id
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests: [unique]
+      - name: district_year_id
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests:
+          - relationships:
+              arguments: {to: ref('fct_district_finance'), field: district_year_id}
+      - name: nces_district_id
+        data_type: varchar
+        constraints: [{type: not_null}]
+      - name: fiscal_year
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: race
+        data_type: varchar
+        constraints: [{type: not_null}]
+      - name: enrollment
+        data_type: bigint
+        description: Null when is_race_missing.
+      - name: is_race_missing
+        data_type: boolean
+        description: True when the source has 0 for every race although the total is above 0 or missing.
+        constraints: [{type: not_null}]
+
+  - name: fct_state_reconciliation
+    description: >
+      Summed districts against the totals Census publishes, one row per state, fiscal year and measure.
+      The build fails if any row is unexplained.
+    columns:
+      - name: state_year_measure_id
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests: [unique]
+      - name: fiscal_year
+        data_type: integer
+        constraints: [{type: not_null}]
+      - name: state_fips
+        data_type: varchar
+        constraints: [{type: not_null}]
+      - name: state_name
+        data_type: varchar
+        constraints: [{type: not_null}]
+      - name: measure
+        data_type: varchar
+        constraints: [{type: not_null}]
+      - name: district_amount
+        data_type: bigint
+        description: Sum of districts, without transactions between school systems.
+        constraints: [{type: not_null}]
+      - name: published_amount
+        data_type: bigint
+        description: Census summary Table 1. Null where not applicable.
+      - name: difference
+        data_type: bigint
+        description: District amount minus published amount.
+      - name: status
+        data_type: varchar
+        description: Within tolerance, known exception, not applicable or unexplained.
+        constraints: [{type: not_null}]
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['within tolerance', 'known exception', 'not applicable']}
+      - name: exception_reason
+        data_type: varchar
