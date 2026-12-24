@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The jobs only read the repository.
+permissions:
+  contents: read
+
+# A new push to the same branch stops the run it replaces.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.11.32"
+  DBT_TARGET: duckdb
+  DBT_PROJECT_DIR: dbt
+  DBT_PROFILES_DIR: dbt
+
+jobs:
+  python:
+    name: Python checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: pipx install "uv==$UV_VERSION"
+      # --locked fails if uv.lock does not match pyproject.toml.
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest
+
+  dbt:
+    name: dbt build on DuckDB
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The raw data is a file on this repository's Releases page, because downloading it from the
+      # sources takes over an hour. The checksum fixes the exact version, so a pull request that
+      # changes the data has to say so here.
+      DATA_TAG: data-2026-12-24
+      DATA_SHA256: acf4a77da8547367da67aa41323a1e55271df411e6727d2424657b64a5045bce
+    steps:
+      - uses: actions/checkout@v5
+      - run: pipx install "uv==$UV_VERSION"
+      - run: uv sync --locked
+      - name: Download the raw data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$DATA_TAG" --pattern k12-raw-data.tar
+          echo "$DATA_SHA256  k12-raw-data.tar" | sha256sum --check
+          tar -xf k12-raw-data.tar
+      - run: uv run dbt build
+      - name: Check the metric definitions
+        run: uv run mf validate-configs

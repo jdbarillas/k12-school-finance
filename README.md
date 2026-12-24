@@ -2,7 +2,7 @@
 
 Public US school-district finance data, from source files to tested, documented metrics.
 
-**Status: Milestone 4 of 6 (semantic layer).** CI and the docs site come next.
+**Status: Milestone 5 of 6 (continuous integration).** The docs site comes next.
 
 ## What works today
 
@@ -30,7 +30,14 @@ uv sync
 uv run k12-ingest
 ```
 
-Rerunning skips what has already landed and resumes a partly downloaded API table. Use `--refresh` to
+The Urban tables take over an hour. To skip that, download `k12-raw-data.tar` from this repository's
+[Releases](../../releases) page into the repo root and unpack it instead:
+
+```bash
+tar -xf k12-raw-data.tar
+```
+
+Rerunning `k12-ingest` skips what has already landed and resumes a partly downloaded API table. Use `--refresh` to
 download again, or `--tables` and `--fiscal-years` to load a subset.
 
 Build and test the dbt models on DuckDB (from the repo root, after ingesting):
