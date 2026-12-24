@@ -110,3 +110,20 @@ Entries under "My review" record my own review.
 
 **My review**
 - [x] Reviewed. No changes.
+
+## 2026-12-24: Milestone 6 (docs site and documents)
+
+**Delegated**
+- The docs site, the README's architecture section, and drafts of the governance charter and BI platform memo
+
+**What I decided**
+- MIT license
+- The charter covers this project, not an invented organization
+- The BI memo is for a small finance team, and includes Hex
+
+**Limits I know about**
+- The memo rests on vendor documentation and list prices. No tool was tried. Some prices came from search results,
+  because the assistant could not open those pages.
+
+**My review**
+- [ ] Not reviewed yet

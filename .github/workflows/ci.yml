@@ -4,8 +4,10 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Adds a "Run workflow" button, used to publish the docs site without a new commit.
+  workflow_dispatch:
 
-# The jobs only read the repository.
+# Jobs only read the repository, except the last one, which publishes the docs site.
 permissions:
   contents: read
 
@@ -59,3 +61,29 @@ jobs:
       - run: uv run dbt build
       - name: Check the metric definitions
         run: uv run mf validate-configs
+      # --static puts the whole docs site in one HTML file.
+      - name: Generate the docs site
+        run: |
+          uv run dbt docs generate --static
+          mkdir site
+          cp dbt/target/static_index.html site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  docs:
+    name: Publish the docs site
+    # GitHub Pages needs a public repository on the free plan, so this is skipped until then.
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
+    needs: [python, dbt]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

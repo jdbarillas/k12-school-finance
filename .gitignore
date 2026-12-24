@@ -8,6 +8,7 @@
 # Data (rebuild with `uv run k12-ingest`)
 /data/
 /k12-raw-data.tar
+/site/
 *.duckdb
 *.duckdb.wal
 
