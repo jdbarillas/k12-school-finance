@@ -2,7 +2,7 @@
 
 Public US school-district finance data, from source files to tested, documented metrics.
 
-**Status: Milestone 1 of 6 (ingestion).** The dbt project, metrics and docs site come next.
+**Status: Milestone 2 of 6 (dbt staging on DuckDB).** Marts, metrics, Snowflake and the docs site come next.
 
 ## What works today
 
@@ -32,7 +32,15 @@ uv run k12-ingest
 Rerunning skips what has already landed and resumes a partly downloaded API table. Use `--refresh` to
 download again, or `--tables` and `--fiscal-years` to load a subset.
 
-Checks:
+Build and test the dbt models on DuckDB (from the repo root, after ingesting):
+
+```bash
+uv run dbt build --project-dir dbt --profiles-dir dbt
+```
+
+The database is `data/k12.duckdb`.
+
+Python checks:
 
 ```bash
 uv run ruff check . && uv run mypy && uv run pytest
@@ -40,7 +48,7 @@ uv run ruff check . && uv run mypy && uv run pytest
 
 ## Data caveats
 
-- **Amounts are in thousands of dollars** in the Census files, and are not adjusted for inflation or
+- **Census publishes thousands of dollars.** The dbt models convert to whole dollars. Amounts are not adjusted for inflation or
   regional prices.
 - **Two year labels.** Census uses the year a fiscal year ends; Urban uses the fall a school year
   starts. FY2024 is therefore paired with API year 2023. Tested on all districts for FY2020-2024:
@@ -52,10 +60,10 @@ uv run ruff check . && uv run mypy && uv run pytest
 - **Missing race data is recorded as 0, not as missing.** Where a district's total enrollment is missing
   (39-195 districts a year), every race count is 0. The same happens in 8-10 districts a year that do
   have a total. The largest is Los Angeles Unified in API year 2022: 427,795 students, and 0 in every
-  race group. Do not read these as true zeros.
-- **Raw values are untouched text**, including symbols such as `(X)` (not applicable).
+  race group. The dbt models set these to null and mark them with `is_race_missing`.
+- **Raw files are untouched text**, including symbols such as `(X)` (not applicable).
 
-Design choices and their tradeoffs are in [docs/decisions](docs/decisions/0001-ingestion.md).
+Design choices and their tradeoffs are in [docs/decisions](docs/decisions).
 
 ## Attribution
 

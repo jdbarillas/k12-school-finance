@@ -16,6 +16,10 @@ k12-ingest = "k12_ingest.cli:main"
 
 [dependency-groups]
 dev = ["mypy>=1.13", "pytest>=8", "ruff>=0.8"]
+dbt = ["dbt-core~=1.12.0", "dbt-duckdb~=1.12.0", "dbt-snowflake~=1.12.0"]
+
+[tool.uv]
+default-groups = ["dev", "dbt"]
 
 [build-system]
 requires = ["hatchling"]

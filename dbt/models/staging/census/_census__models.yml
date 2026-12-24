@@ -1,0 +1,67 @@
+models:
+  - name: stg_census__district_finance
+    description: >
+      District revenue, spending and debt in whole dollars, for all school systems in the Census survey,
+      including service agencies and systems that run no schools. Precise to the nearest thousand.
+    columns:
+      - name: district_year_id
+        description: Fiscal year and Census district ID. One row per school system and fiscal year.
+        data_tests: [unique, not_null]
+      - name: nces_district_id
+        description: >
+          NCES ID, the key for joining across years and to Urban data. A few systems have non-standard
+          IDs such as 17D0001, which match nothing in Urban data.
+        data_tests: [not_null]
+      - name: state_fips
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('states'), field: state_fips}
+      - name: school_level_code
+        description: Census school level code. Null for FY2020-21, where the file does not include it.
+        data_tests:
+          - relationships:
+              arguments: {to: ref('school_levels'), field: school_level_code}
+          - not_null:
+              config: {where: fiscal_year >= 2022}
+      - name: enrollment_as_published
+        description: Fall membership exactly as published. Zeros can mean missing; see int_district_finance.
+        data_tests: [not_null]
+      - name: total_revenue
+        description: Includes revenue from other school systems, which published state totals leave out.
+        data_tests: [not_null]
+      - name: current_spending
+        data_tests: [not_null]
+      - name: payments_to_other_governments
+        description: Payments to school systems and to other governments, combined.
+
+  - name: stg_census__district_flags
+    description: Where each district's enrollment value came from.
+    columns:
+      - name: district_year_id
+        data_tests: [unique, not_null]
+      - name: enrollment_flag
+        description: >
+          R reported by the state, S alternative source, A analyst adjustment, I imputed, M missing,
+          N not applicable.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ['R', 'S', 'A', 'I', 'M', 'N']}
+
+  - name: stg_census__state_totals
+    description: >
+      Published state totals (summary Table 1) in whole dollars. Transactions between school systems are
+      excluded, so these are not plain sums of district rows.
+    columns:
+      - name: state_year_id
+        data_tests: [unique, not_null]
+      - name: area_name
+        data_tests:
+          - relationships:
+              arguments: {to: ref('states'), field: state_name}
+              config: {where: not is_national_total}
+      - name: total_revenue
+        data_tests: [not_null]
+      - name: current_spending
+        data_tests: [not_null]

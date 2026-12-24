@@ -29,3 +29,22 @@ Entries under "My review" record my own review.
 
 **My review**
 - [x] Read every file in the pull request. Asked for beginner-friendly comments in the Python code.
+
+## 2026-12-24: Milestone 2 (dbt staging)
+
+**Delegated**
+- Profiling the landed data and drafting the staging models, tests and decision record
+
+**What I decided**
+- Zero enrollment becomes null only where Census flags it as missing or not applicable
+- All-zero race counts become null, with a flag column
+- Dollar amounts are whole dollars
+
+**What the assistant got wrong, and how it was caught**
+- Its Milestone 1 notes said some NCES IDs were missing. Profiling showed they are non-standard IDs, and
+  the notes were corrected.
+- It planned to take each district's state from the county code. A check found that this puts a Vermont
+  system in New Hampshire, so the models use the NCES ID.
+
+**My review**
+- [ ] Not reviewed yet
