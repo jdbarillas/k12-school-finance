@@ -109,4 +109,4 @@ Entries under "My review" record my own review.
 - [x] Published the release. The assistant's session is not allowed to create one.
 
 **My review**
-- [ ] Not reviewed yet
+- [x] Reviewed. No changes.
