@@ -49,4 +49,4 @@ Entries under "My review" record my own review.
   and ignored in the next commit.
 
 **My review**
-- [ ] Not reviewed yet
+- [x] Reviewed. No changes. 
