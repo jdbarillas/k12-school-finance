@@ -4,35 +4,45 @@ models:
     description: >
       One row per school district in the Census finance survey, described as of its latest year there.
       Earlier names and locales are not kept.
+    semantic_model:
+      enabled: true
+      name: districts
     columns:
       - name: nces_district_id
         data_type: varchar
         description: NCES ID.
+        entity: {type: primary, name: district}
         constraints: [{type: not_null}]
         data_tests: [unique]
       - name: district_name
         data_type: varchar
+        dimension: {type: categorical}
         constraints: [{type: not_null}]
       - name: state_fips
         data_type: varchar
         constraints: [{type: not_null}]
       - name: state_abbreviation
         data_type: varchar
+        dimension: {type: categorical}
         constraints: [{type: not_null}]
       - name: state_name
         data_type: varchar
+        dimension: {type: categorical}
         constraints: [{type: not_null}]
       - name: county_fips
         data_type: varchar
         description: County of the district office. It can be in another state.
       - name: school_level
         data_type: varchar
+        dimension: {type: categorical}
         description: Null for districts last seen before FY2022.
       - name: agency_type
         data_type: varchar
+        dimension: {type: categorical}
         description: Null where the district is not in the NCES directory.
       - name: locale
         data_type: varchar
+        dimension: {type: categorical}
         description: NCES locale, such as "Rural, remote".
       - name: latitude
         data_type: double precision
@@ -49,14 +59,121 @@ models:
     description: >
       One row per district and fiscal year. Whole dollars, precise to the nearest thousand, not adjusted for
       inflation or regional prices. Includes service agencies and systems with no students.
+    semantic_model:
+      enabled: true
+      name: district_finance
+    agg_time_dimension: fiscal_year_date
+    # Metrics are defined in docs/metrics.md. Shares and rates divide sums, so they are right for any
+    # group of districts.
+    metrics:
+      - name: enrollment
+        label: Enrollment
+        description: Fall enrollment.
+        type: simple
+        agg: sum
+      - name: current_spending
+        label: Current spending
+        description: All day-to-day spending, in dollars.
+        type: simple
+        agg: sum
+      - name: current_spending_for_per_pupil
+        label: Current spending (per-pupil basis)
+        description: Current spending that counts toward Census's per-pupil figure.
+        type: simple
+        agg: sum
+      - name: instruction_spending
+        label: Instruction spending
+        description: Includes payments to private and charter schools.
+        type: simple
+        agg: sum
+      - name: total_revenue
+        label: Total revenue
+        description: Leaves out revenue from other school systems.
+        type: simple
+        agg: sum
+        expr: total_revenue - revenue_from_other_school_systems
+      - name: federal_revenue
+        label: Federal revenue
+        description: Includes federal money passed through states.
+        type: simple
+        agg: sum
+      - name: state_revenue
+        label: State revenue
+        description: Money that originated with the state.
+        type: simple
+        agg: sum
+      - name: local_revenue
+        label: Local revenue
+        description: Leaves out revenue from other school systems.
+        type: simple
+        agg: sum
+        expr: local_revenue - revenue_from_other_school_systems
+      - name: school_age_population
+        label: School-age population
+        description: Residents aged 5-17 (SAIPE).
+        type: simple
+        agg: sum
+      - name: school_age_population_in_poverty
+        label: School-age population in poverty
+        description: Children aged 5-17 in families in poverty (SAIPE).
+        type: simple
+        agg: sum
+      - name: current_spending_per_pupil
+        label: Current spending per pupil
+        description: Census's definition. Spending by systems with no students counts.
+        type: ratio
+        numerator: current_spending_for_per_pupil
+        denominator: enrollment
+      - name: federal_revenue_share
+        label: Federal revenue share
+        description: Federal revenue as a share of total revenue.
+        type: ratio
+        numerator: federal_revenue
+        denominator: total_revenue
+      - name: state_revenue_share
+        label: State revenue share
+        description: State revenue as a share of total revenue.
+        type: ratio
+        numerator: state_revenue
+        denominator: total_revenue
+      - name: local_revenue_share
+        label: Local revenue share
+        description: Local revenue as a share of total revenue.
+        type: ratio
+        numerator: local_revenue
+        denominator: total_revenue
+      - name: instruction_share
+        label: Instruction share
+        description: Instruction spending as a share of all current spending.
+        type: ratio
+        numerator: instruction_spending
+        denominator: current_spending
+      - name: school_age_poverty_rate
+        label: School-age poverty rate
+        description: Share of residents aged 5-17 in poverty (SAIPE).
+        type: ratio
+        numerator: school_age_population_in_poverty
+        denominator: school_age_population
+      - name: current_spending_per_pupil_growth
+        label: Growth in current spending per pupil
+        description: Change from the year before, as a share. Not adjusted for inflation. Null for FY2020.
+        type: derived
+        expr: current_spending_per_pupil / nullif(prior_year, 0) - 1
+        input_metrics:
+          - name: current_spending_per_pupil
+          - name: current_spending_per_pupil
+            alias: prior_year
+            offset_window: 1 year
     columns:
       - name: district_year_id
         data_type: varchar
         description: Fiscal year and NCES district ID.
+        entity: {type: primary, name: district_year}
         constraints: [{type: not_null}]
         data_tests: [unique]
       - name: nces_district_id
         data_type: varchar
+        entity: {type: foreign, name: district}
         constraints: [{type: not_null}]
         data_tests:
           - relationships:
@@ -64,6 +181,12 @@ models:
       - name: fiscal_year
         data_type: integer
         description: Year the fiscal year ends.
+        constraints: [{type: not_null}]
+      - name: fiscal_year_date
+        data_type: date
+        description: January 1 of the fiscal year, standing for the whole year. Used by the metrics.
+        granularity: year
+        dimension: {type: time}
         constraints: [{type: not_null}]
       - name: enrollment
         data_type: bigint
@@ -201,3 +324,14 @@ models:
               arguments: {values: ['within tolerance', 'known exception', 'not applicable']}
       - name: exception_reason
         data_type: varchar
+
+  - name: time_spine_day
+    description: One row per day from 2020 to 2024. A calendar that MetricFlow requires.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        data_type: date
+        granularity: day
+        constraints: [{type: not_null}]
+        data_tests: [unique]

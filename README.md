@@ -2,7 +2,7 @@
 
 Public US school-district finance data, from source files to tested, documented metrics.
 
-**Status: Milestone 3 of 6 (marts, contracts and reconciliation).** Metrics, CI and the docs site come next.
+**Status: Milestone 4 of 6 (semantic layer).** CI and the docs site come next.
 
 ## What works today
 
@@ -41,7 +41,7 @@ uv run dbt build --project-dir dbt --profiles-dir dbt
 
 The database is `data/k12.duckdb`.
 
-The staging models also pass on Snowflake (December 24, 2026). The marts have not run there yet: see [docs/snowflake.md](docs/snowflake.md).
+The staging models also pass on Snowflake (December 24, 2026). The marts and metrics have not run there yet: see [docs/snowflake.md](docs/snowflake.md).
 
 Python checks:
 
@@ -63,6 +63,15 @@ All four have enforced contracts.
 **Checked against published totals.** Summed districts match the state totals Census publishes in 1,779 of
 1,780 comparisons (7 measures, 5 years), within 0.1%. The exception is Nebraska's FY2024 local revenue, where
 the published figure is identical to Arkansas's and looks like a Census error. Any new gap fails the build.
+
+## Metrics
+
+Eight metrics, such as per-pupil spending and revenue shares, are defined once in dbt and queried with
+MetricFlow. See the [metric dictionary](docs/metrics.md).
+
+```bash
+uv run --env-file duckdb.env mf query --metrics current_spending_per_pupil,federal_revenue_share --group-by metric_time__year
+```
 
 ## Data caveats
 

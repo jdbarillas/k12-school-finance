@@ -8,6 +8,8 @@ The owner must be able to defend every choice in an interview.
 - `uv sync`
 - `uv run k12-ingest` (reruns skip landed files and resume; `--refresh` downloads again)
 - `uv run dbt build --project-dir dbt --profiles-dir dbt` (from the repo root; paths depend on it)
+- `uv run --env-file duckdb.env mf query --metrics <m> --group-by metric_time__year` (after a build; `mf` uses the last
+  one, and `DBT_TARGET` picks the database)
 - `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`
 
 ## Working rules
@@ -46,10 +48,10 @@ The owner must be able to defend every choice in an interview.
 - Milestone 2 (dbt staging): merged. Passes on DuckDB, and on Snowflake in the owner's run of 2026-12-24
   (`PASS=71`, 16.42 s).
 - `data/` is gitignored. A new workspace must rerun ingestion (Urban took about 75 minutes).
-- Milestone 3 (marts, contracts, reconciliation): built on the working branch. `PASS=96` on DuckDB and on the
-  `fakesnow` emulator. Not yet run on the real Snowflake account.
-- Next: the owner reviews Milestone 3, then refreshes the Census files and does the full Snowflake run (Jan 3).
-  The owner runs Snowflake on their own computer. Then CI, semantic layer, docs and going public (Jan 13).
+- Milestone 3 (marts, contracts, reconciliation): merged. Not yet run on the real Snowflake account.
+- Milestone 4 (semantic layer): built on the working branch. `PASS=98`. Definitions are in `docs/metrics.md`.
+- Next: the owner reviews Milestone 4, then refreshes the Census files and does the full Snowflake run, metrics
+  included (Jan 3). The owner runs Snowflake on their own computer. Then CI, docs and going public (Jan 13).
 - Decisions are in `docs/decisions/`.
 - Snowflake trial ends 2027-01-04, before the project is due. All Snowflake work must finish by then.
 - Open: where CI gets its data.
