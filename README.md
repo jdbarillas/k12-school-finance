@@ -1,0 +1,68 @@
+# K-12 School Finance Pipeline
+
+Public US school-district finance data, from source files to tested, documented metrics.
+
+**Status: Milestone 1 of 6 (ingestion).** The dbt project, metrics and docs site come next.
+
+## What works today
+
+`k12-ingest` lands six tables as Parquet for fiscal years 2020-2024:
+
+| Table | Grain | Source |
+|---|---|---|
+| `census_district_finance` | district, year | [Census school finance survey](https://www.census.gov/programs-surveys/school-finances.html) |
+| `census_district_flags` | district, year | Census |
+| `census_state_totals` | state, year (plus a US row) | Census, summary Table 1 |
+| `urban_district_directory` | district, year | [Education Data Portal](https://educationdata.urban.org/documentation/) (CCD) |
+| `urban_district_enrollment_race` | district, race, year | Education Data Portal (CCD) |
+| `urban_district_poverty` | district, year | Education Data Portal (SAIPE) |
+
+## Run it
+
+You need [uv](https://docs.astral.sh/uv/). No credentials are required.
+
+```bash
+uv sync
+```
+
+```bash
+uv run k12-ingest
+```
+
+Rerunning skips what has already landed and resumes a partly downloaded API table. Use `--refresh` to
+download again, or `--tables` and `--fiscal-years` to load a subset.
+
+Checks:
+
+```bash
+uv run ruff check . && uv run mypy && uv run pytest
+```
+
+## Data caveats
+
+- **Amounts are in thousands of dollars** in the Census files, and are not adjusted for inflation or
+  regional prices.
+- **Two year labels.** Census uses the year a fiscal year ends; Urban uses the fall a school year
+  starts. FY2024 is therefore paired with API year 2023. Tested on all districts for FY2020-2024:
+  enrollment matches exactly for at least 99.5% of districts with that pairing, and for less than 2%
+  when the same year number is used.
+- **District revenue does not add up to the published state total, by design.** Census leaves payments
+  between school systems out of state totals to avoid double counting.
+- **Charter schools run by nongovernmental operators are outside the Census survey.**
+- **Missing race data is recorded as 0, not as missing.** Where a district's total enrollment is missing
+  (39-195 districts a year), every race count is 0. The same happens in 8-10 districts a year that do
+  have a total. The largest is Los Angeles Unified in API year 2022: 427,795 students, and 0 in every
+  race group. Do not read these as true zeros.
+- **Raw values are untouched text**, including symbols such as `(X)` (not applicable).
+
+Design choices and their tradeoffs are in [docs/decisions](docs/decisions/0001-ingestion.md).
+
+## Attribution
+
+- U.S. Census Bureau, Annual Survey of School System Finances. Census is the source of the original
+  data only; calculations here are this project's own.
+- Common Core of Data and Small Area Income and Poverty Estimates, via the Education Data Portal, Urban
+  Institute, accessed December 24, 2026, <https://educationdata.urban.org/documentation/>, made available
+  under the ODC Attribution License.
+
+This is a personal project using only public data.

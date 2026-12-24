@@ -1,0 +1,31 @@
+# AI delegation log
+
+What I delegated to an AI coding assistant (Claude Code), and what I reviewed, changed or rejected.
+Entries under "My review" record my own review.
+
+## 2026-12-24: planning and Milestone 1 (ingestion)
+
+**Delegated**
+- Checking what each source covers, against the live files and API
+- A milestone plan, which I approved before any code was written
+- The ingestion package, its tests, and drafts of the docs in this repo
+
+**What the assistant got wrong, and how it was caught**
+- The first parser for the state totals workbook read the title from the wrong cell. The unit tests
+  passed because the test fixture repeated the same wrong assumption. The run on real files failed on
+  the title check. Both the parser and the fixture were corrected.
+- It sent several API requests at once while exploring, and most timed out. The ingestion code makes one
+  request at a time.
+- It first described API retries as usually fast. The full load showed some pages failing five times, so
+  the comment was corrected.
+
+**What the data checks found**
+- Los Angeles Unified has 0 in every race group for API year 2022, although its total is 427,795. The
+  assistant found this by comparing race sums with district totals.
+
+**Changes requested during pull request review**
+- Beginner-friendly comments in the Python files. The assistant wrote them and confirmed that only
+  comment lines were added. While checking them it corrected two that were inaccurate.
+
+**My review**
+- [x] Read every file in the pull request. Asked for beginner-friendly comments in the Python code.

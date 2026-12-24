@@ -1,0 +1,42 @@
+[project]
+name = "k12-school-finance"
+version = "0.1.0"
+description = "K-12 school district finance pipeline: Census + Urban Institute data to Parquet, modeled with dbt"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "httpx>=0.28",
+    "pyarrow>=18",
+    "python-calamine>=0.3",
+    "tenacity>=9",
+]
+
+[project.scripts]
+k12-ingest = "k12_ingest.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/k12_ingest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = "pyarrow.*"
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
