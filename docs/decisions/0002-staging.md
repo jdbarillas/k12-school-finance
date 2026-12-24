@@ -23,6 +23,16 @@ Date: 2026-12-24. Status: accepted for Milestone 2.
 | Race total is a column, not a row | Summing `enrollment` can't count students twice | Differs from the source's shape |
 | Five directory rows dropped | They hold only an ID | The model has 98,582 rows and the source 98,587 |
 
+## Loading Snowflake
+
+| Choice | Why | Cost |
+|---|---|---|
+| Upload the same Parquet files DuckDB reads | Both databases start from identical data | The files must be on the computer that loads |
+| Fill a `__loading` table, check its row count, then replace the real one | dbt never sees a half-loaded or short table | A few more SQL statements |
+| Reload everything each time | Simple, and about 1.15 million rows is small | Would not suit large data |
+| Match columns by name | Census changed its columns in FY2022 | None found |
+| Key-pair sign-in, a limited role, and a 5-credit cap | No password in any file, and a mistake can't use up the trial | A one-time setup script |
+
 ## Keys
 
 - `district_year_id` in Census models is the fiscal year plus the Census ID, which is unique within a year.

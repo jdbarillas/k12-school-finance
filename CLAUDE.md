@@ -45,9 +45,10 @@ The owner must be able to defend every choice in an interview.
 ## Status
 
 - Milestone 1 (ingestion): merged.
-- Milestone 2 (dbt staging on DuckDB): built and passing on the working branch. Not yet run on Snowflake.
+- Milestone 2 (dbt staging on DuckDB): built and passing. The Snowflake loader (`k12-load-snowflake`) and the
+  dbt Snowflake target pass against the `fakesnow` emulator. Neither has run on a real account.
 - `data/` is gitignored. A new workspace must rerun ingestion (Urban took about 75 minutes).
-- Next: load raw data to Snowflake and run staging there (target Dec 29), then Milestone 3 marts, contracts
+- Next: the owner follows `docs/snowflake.md` to load data and run staging (target Dec 29), then Milestone 3 marts, contracts
   and reconciliation (Jan 2), then a full Snowflake run (Jan 3). The owner runs Snowflake on their own
   computer.
 - Staging decisions are in `docs/decisions/0002-staging.md`.

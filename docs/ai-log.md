@@ -34,6 +34,8 @@ Entries under "My review" record my own review.
 
 **Delegated**
 - Profiling the landed data and drafting the staging models, tests and decision record
+- The Snowflake load script and setup guide. The assistant tested them against the `fakesnow` emulator only.
+  It has no access to my Snowflake account.
 
 **What I decided**
 - Zero enrollment becomes null only where Census flags it as missing or not applicable

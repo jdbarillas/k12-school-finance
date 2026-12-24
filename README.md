@@ -40,6 +40,9 @@ uv run dbt build --project-dir dbt --profiles-dir dbt
 
 The database is `data/k12.duckdb`.
 
+The same models are written to run on Snowflake too: see [docs/snowflake.md](docs/snowflake.md). That has been
+tested only against an emulator so far.
+
 Python checks:
 
 ```bash
