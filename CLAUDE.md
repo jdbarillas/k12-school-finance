@@ -27,14 +27,12 @@ The owner must be able to defend every choice in an interview.
   the state.
 - API year = fiscal year - 1 (enrollment equal for 99.5%+ of districts). The directory matches 99.7%+ of
   Census districts; SAIPE matches about 92.5%.
-- Published state revenue = district `TOTALREV - LOCROSCH`. FY2022-24 match in all 51 states.
-- Reconciliation exceptions so far:
-  - FY2021: Colorado current spending is 4.8% below published; Mississippi is about 1% above on several
-    measures.
-  - FY2024: Nebraska's published local revenue equals Arkansas's (1,164,342) and does not add up to
-    Nebraska's own total. Probably a Census error.
-  - Expenditure: subtracting `TPAYOTH` overshoots, because it also includes payments to non-school
-    governments. The payments-to-school-systems item is only in the all-items file. Unresolved.
+- Read Census's Excel files (`.xls` to FY2021, `.xlsx` from FY2022). FY2021 text files predate the April 2024
+  correction; FY2022 `.xls` files hold older figures than `.xlsx`; `elsec22.txt` is cut short.
+- Published state totals = summed districts, minus `LOCROSCH` (revenue) or `Q11` (expenditure). 1,775 of 1,780
+  comparisons are exact. Only exception over 0.1%: Nebraska FY2024 local revenue, probably a Census error.
+- Census per-pupil = (`TCURSPND` - `NONELSEC` - `V91` - `V92`) / enrollment. State figures keep the spending of
+  systems with no students: within $1 of Table 8 in 243 of 255 state-years.
 - 825-933 districts a year have zero enrollment. In FY2024 they hold 1.8% of current spending.
 - Urban race enrollment stores missing as 0. All race counts are 0 where the total is null (502
   district-years) and in 8-10 districts a year with a real total, including Los Angeles Unified in API
@@ -45,13 +43,13 @@ The owner must be able to defend every choice in an interview.
 ## Status
 
 - Milestone 1 (ingestion): merged.
-- Milestone 2 (dbt staging on DuckDB): built and passing. The Snowflake loader (`k12-load-snowflake`) and the
-  dbt Snowflake target pass against the `fakesnow` emulator. Neither has run on a real account.
+- Milestone 2 (dbt staging): merged. Passes on DuckDB, and on Snowflake in the owner's run of 2026-12-24
+  (`PASS=71`, 16.42 s).
 - `data/` is gitignored. A new workspace must rerun ingestion (Urban took about 75 minutes).
-- Next: the owner follows `docs/snowflake.md` to load data and run staging (target Dec 29), then Milestone 3 marts, contracts
-  and reconciliation (Jan 2), then a full Snowflake run (Jan 3). The owner runs Snowflake on their own
-  computer.
-- Staging decisions are in `docs/decisions/0002-staging.md`.
+- Milestone 3 (marts, contracts, reconciliation): built on the working branch. `PASS=96` on DuckDB and on the
+  `fakesnow` emulator. Not yet run on the real Snowflake account.
+- Next: the owner reviews Milestone 3, then refreshes the Census files and does the full Snowflake run (Jan 3).
+  The owner runs Snowflake on their own computer. Then CI, semantic layer, docs and going public (Jan 13).
+- Decisions are in `docs/decisions/`.
 - Snowflake trial ends 2027-01-04, before the project is due. All Snowflake work must finish by then.
-- Open: the per-pupil definition (simple division does not match Census); how to pair SAIPE years; where CI
-  gets its data.
+- Open: where CI gets its data.

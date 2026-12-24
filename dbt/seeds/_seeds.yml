@@ -15,6 +15,16 @@ seeds:
     columns:
       - name: school_level_code
         data_tests: [unique, not_null]
+  - name: reconciliation_exceptions
+    description: >
+      Published state totals known to differ from the sum of districts by more than the tolerance, with
+      the reason. Anything else over the tolerance fails the build, and so does an entry here that no
+      longer differs.
+    columns:
+      - name: state_year_measure_id
+        data_tests: [unique, not_null]
+      - name: reason
+        data_tests: [not_null]
   - name: agency_types
     description: Urban codebook. https://educationdata.urban.org/api/v1/api-values/?format_name=agency_type
     columns:

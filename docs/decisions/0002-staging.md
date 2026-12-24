@@ -35,16 +35,12 @@ Date: 2026-12-24. Status: accepted for Milestone 2.
 
 ## Keys
 
-- `district_year_id` in Census models is the fiscal year plus the Census ID, which is unique within a year.
+- `district_year_id` is the fiscal year plus the NCES ID. Changed in Milestone 3; Census models first used the
+  Census ID.
 - `nces_district_id` links years and sources. About 99.7% of districts carry over from one year to the next.
 - Census changed its own ID in FY2022, so that ID cannot link FY2021 to FY2022.
 
-## Still open
-
-- Pairing SAIPE years with fiscal years. The staging model keeps `saipe_year` until that is decided.
-- Per-pupil spending. Current spending divided by enrollment is not what Census publishes: in FY2024 it is
-  within $1 for 3,500 of 13,252 districts. Census leaves out programs outside elementary and secondary
-  education, and students not in the district's enrollment. The metric needs its own definition.
+The per-pupil definition and the SAIPE year were settled in [0003](0003-marts.md).
 
 ## Sources
 

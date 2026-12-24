@@ -36,6 +36,7 @@ class Job:
 JOBS = {
     "census_district_finance": Job(census.ingest, 0),
     "census_district_flags": Job(census.ingest, 0),
+    "census_district_items": Job(census.ingest, 0),
     "census_state_totals": Job(census.ingest, 0),
     **{table: Job(urban.ingest, URBAN_YEAR_OFFSET) for table in urban.TABLES},
 }

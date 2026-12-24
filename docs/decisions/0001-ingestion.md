@@ -6,8 +6,9 @@ Date: 2026-12-24. Status: accepted for Milestone 1.
 
 | Table | Source | Why |
 |---|---|---|
-| `census_district_finance` | Census `elsecYYt.txt` | District revenue, spending and enrollment |
-| `census_district_flags` | Census `elsecYYf.txt` | Says which values were reported, imputed or missing |
+| `census_district_finance` | Census `elsecYYt` workbook | District revenue, spending and enrollment |
+| `census_district_flags` | Census `elsecYYf` workbook | Says which values were reported, imputed or missing |
+| `census_district_items` | Census `elsecYY` workbook | Detail for per-pupil spending and expenditure totals. Added in Milestone 3 |
 | `census_state_totals` | Census `elsecYY_sumtables`, Table 1 | Published totals to reconcile against |
 | `urban_district_directory` | Urban API, CCD directory | District type, location, locale, enrollment |
 | `urban_district_enrollment_race` | Urban API, CCD enrollment | Student composition |
@@ -16,8 +17,8 @@ Date: 2026-12-24. Status: accepted for Milestone 1.
 **Finance comes from Census, not the Urban API.** The API lists district finance through 2020, and a
 request for 2021 returned HTTP 200 with zero rows (checked 2026-12-24). Census has FY2024.
 
-**We use the summary-item file (`t`), not the all-items file.** It has the totals the metrics need, and
-it is complete for every year. The FY2022 all-items text file is truncated on the Census server: 1,729
+**The summary-item file (`t`) is the main finance table.** It has the totals most metrics need. The all-items
+file adds the few columns it lacks. The FY2022 all-items text file is truncated on the Census server: 1,729
 districts, ending partway through a row (checked 2026-12-24).
 
 **Fiscal years 2020-2024.** Five years covers the COVID aid period with one break in the ID column.
@@ -27,6 +28,7 @@ districts, ending partway through a row (checked 2026-12-24).
 | Decision | Why | Cost |
 |---|---|---|
 | Land every column as text | IDs keep leading zeros. Codes such as `(X)`, `-1` and `-2` survive, so staging handles them in reviewed SQL | Every column needs a cast in staging |
+| Read Census's Excel files, not its text files | Changed in Milestone 3: Census corrected FY2021 only in the Excel files. See [0003](0003-marts.md) | Slower to parse |
 | One Parquet file per table and year | A year can be reloaded alone, and Census does reissue past years | Readers must union files with different columns |
 | Keep source column names | Anyone can check them against the Census record layout | FY2020-21 have `IDCENSUS`; FY2022 on have `PID6`. Staging must bridge them |
 | Write to a temporary file, then rename; write the `.meta.json` sidecar last | A crash can't leave a half-written table that looks finished | Two files per table-year |

@@ -18,6 +18,11 @@ sources:
         columns:
           - name: ncesid
             data_tests: [not_null]
+      - name: census_district_items
+        description: All-items file, one row per school system and fiscal year. Thousands of dollars.
+        columns:
+          - name: ncesid
+            data_tests: [not_null]
       - name: census_state_totals
         description: Summary Table 1, one row per state plus a United States row. Thousands of dollars.
         columns:

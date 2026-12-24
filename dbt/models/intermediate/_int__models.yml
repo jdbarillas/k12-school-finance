@@ -1,6 +1,7 @@
 models:
   - name: int_district_finance
-    description: District finance with enrollment corrected using the Census flag.
+    description: >
+      District finance with enrollment corrected using the Census flag, and Census's per-pupil spending base.
     columns:
       - name: district_year_id
         data_tests: [unique, not_null]
@@ -8,6 +9,9 @@ models:
         data_tests: [not_null]
       - name: enrollment
         description: Null when Census flags the value as missing (M) or not applicable (N) and publishes 0.
+      - name: current_spending_for_per_pupil
+        description: Numerator for per-pupil spending.
+        data_tests: [not_null]
 
 unit_tests:
   - name: zero_enrollment_is_null_only_when_flagged
@@ -25,6 +29,8 @@ unit_tests:
           - {district_year_id: not_applicable, enrollment_flag: N}
           - {district_year_id: real_zero, enrollment_flag: S}
           - {district_year_id: flagged_but_has_students, enrollment_flag: N}
+      - input: ref('stg_census__district_items')
+        rows: []
     expect:
       rows:
         - {district_year_id: missing, enrollment: null}

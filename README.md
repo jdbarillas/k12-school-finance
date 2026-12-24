@@ -2,16 +2,17 @@
 
 Public US school-district finance data, from source files to tested, documented metrics.
 
-**Status: Milestone 2 of 6 (dbt staging on DuckDB).** Marts, metrics, Snowflake and the docs site come next.
+**Status: Milestone 3 of 6 (marts, contracts and reconciliation).** Metrics, CI and the docs site come next.
 
 ## What works today
 
-`k12-ingest` lands six tables as Parquet for fiscal years 2020-2024:
+`k12-ingest` lands seven tables as Parquet for fiscal years 2020-2024:
 
 | Table | Grain | Source |
 |---|---|---|
 | `census_district_finance` | district, year | [Census school finance survey](https://www.census.gov/programs-surveys/school-finances.html) |
 | `census_district_flags` | district, year | Census |
+| `census_district_items` | district, year | Census, all-items file |
 | `census_state_totals` | state, year (plus a US row) | Census, summary Table 1 |
 | `urban_district_directory` | district, year | [Education Data Portal](https://educationdata.urban.org/documentation/) (CCD) |
 | `urban_district_enrollment_race` | district, race, year | Education Data Portal (CCD) |
@@ -40,14 +41,28 @@ uv run dbt build --project-dir dbt --profiles-dir dbt
 
 The database is `data/k12.duckdb`.
 
-The same models are written to run on Snowflake too: see [docs/snowflake.md](docs/snowflake.md). That has been
-tested only against an emulator so far.
+The staging models also pass on Snowflake (December 24, 2026). The marts have not run there yet: see [docs/snowflake.md](docs/snowflake.md).
 
 Python checks:
 
 ```bash
 uv run ruff check . && uv run mypy && uv run pytest
 ```
+
+## Marts
+
+| Table | One row per |
+|---|---|
+| `dim_district` | district |
+| `fct_district_finance` | district and fiscal year |
+| `fct_district_enrollment_race` | district, fiscal year and race |
+| `fct_state_reconciliation` | state, fiscal year and measure |
+
+All four have enforced contracts.
+
+**Checked against published totals.** Summed districts match the state totals Census publishes in 1,779 of
+1,780 comparisons (7 measures, 5 years), within 0.1%. The exception is Nebraska's FY2024 local revenue, where
+the published figure is identical to Arkansas's and looks like a Census error. Any new gap fails the build.
 
 ## Data caveats
 
@@ -59,6 +74,11 @@ uv run ruff check . && uv run mypy && uv run pytest
   when the same year number is used.
 - **District revenue does not add up to the published state total, by design.** Census leaves payments
   between school systems out of state totals to avoid double counting.
+- **Per-pupil spending follows Census's definition.** It leaves out community and adult programs, and payments
+  to private and charter schools. It is extreme in very small districts. For a group of districts, divide the
+  sums instead of averaging.
+- **Census corrects past years, not always in every file format.** This project reads the Excel files. The
+  FY2021 text files still hold figures from before the April 2024 correction.
 - **Charter schools run by nongovernmental operators are outside the Census survey.**
 - **Missing race data is recorded as 0, not as missing.** Where a district's total enrollment is missing
   (39-195 districts a year), every race count is 0. The same happens in 8-10 districts a year that do

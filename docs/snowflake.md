@@ -43,7 +43,7 @@ this project's warehouse at 5 credits.
    uv run k12-load-snowflake --dry-run
    ```
 
-6. **Load the six raw tables** *(uses credits)*. Safe to rerun.
+6. **Load the seven raw tables** *(uses credits)*. Safe to rerun.
 
    ```bash
    uv run --env-file .env k12-load-snowflake
@@ -55,7 +55,7 @@ this project's warehouse at 5 credits.
    uv run --env-file .env dbt build --project-dir dbt --profiles-dir dbt --target snowflake
    ```
 
-   Expect the same last line as on DuckDB: `PASS=71 WARN=0 ERROR=0 SKIP=0`.
+   Expect the same last line as on DuckDB: `PASS=96 WARN=0 ERROR=0 SKIP=0`.
 
 To check what was used, run this in Snowsight:
 

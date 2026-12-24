@@ -50,6 +50,6 @@ renamed as (
 )
 
 select
-    cast(fiscal_year as varchar) || '-' || census_district_id as district_year_id,
+    cast(fiscal_year as varchar) || '-' || nces_district_id as district_year_id,
     *
 from renamed
