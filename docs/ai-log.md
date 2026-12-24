@@ -43,8 +43,8 @@ Entries under "My review" record my own review.
 **What the assistant got wrong, and how it was caught**
 - Its Milestone 1 notes said some NCES IDs were missing. Profiling showed they are non-standard IDs, and
   the notes were corrected.
-- It planned to take each district's state from the county code. A check found that this puts a Vermont
-  system in New Hampshire, so the models use the NCES ID.
+- Its first dbt commit included `dbt/.user.yml`, a random ID dbt creates on each machine. It was removed
+  and ignored in the next commit.
 
 **My review**
 - [ ] Not reviewed yet
