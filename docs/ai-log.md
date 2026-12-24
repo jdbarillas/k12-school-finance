@@ -106,7 +106,7 @@ Entries under "My review" record my own review.
 - CI gets its data from a file on the repository's Releases page
 
 **What I did**
-- [ ] Published the release. The assistant's session is not allowed to create one.
+- [x] Published the release. The assistant's session is not allowed to create one.
 
 **My review**
 - [ ] Not reviewed yet
