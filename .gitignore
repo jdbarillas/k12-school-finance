@@ -1,0 +1,22 @@
+# Secrets
+.env
+profiles.yml
+*.p8
+*.pem
+
+# Data (rebuild with `uv run k12-ingest`)
+/data/
+*.duckdb
+*.duckdb.wal
+
+# Python / tooling
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# dbt
+target/
+dbt_packages/
+logs/
