@@ -96,3 +96,17 @@ Entries under "My review" record my own review.
 
 **My review**
 - [x] Reviewed. No changes.
+
+## 2026-12-24: Milestone 5 (CI)
+
+**Delegated**
+- The GitHub Actions workflow and the packaged copy of the raw data
+
+**What I decided**
+- CI gets its data from a file on the repository's Releases page
+
+**What I did**
+- [ ] Published the release. The assistant's session is not allowed to create one.
+
+**My review**
+- [ ] Not reviewed yet

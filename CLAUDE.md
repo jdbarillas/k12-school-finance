@@ -47,11 +47,13 @@ The owner must be able to defend every choice in an interview.
 - Milestone 1 (ingestion): merged.
 - Milestone 2 (dbt staging): merged. Passes on DuckDB, and on Snowflake in the owner's run of 2026-12-24
   (`PASS=71`, 16.42 s).
-- `data/` is gitignored. A new workspace must rerun ingestion (Urban took about 75 minutes).
+- `data/` is gitignored. A new workspace needs the release file, or must rerun ingestion (about 75 minutes).
 - Milestone 3 (marts, contracts, reconciliation): merged. Not yet run on the real Snowflake account.
-- Milestone 4 (semantic layer): built on the working branch. `PASS=98`. Definitions are in `docs/metrics.md`.
-- Next: the owner reviews Milestone 4, then refreshes the Census files and does the full Snowflake run, metrics
-  included (Jan 3). The owner runs Snowflake on their own computer. Then CI, docs and going public (Jan 13).
+- Milestone 4 (semantic layer): merged. `PASS=98`. Definitions are in `docs/metrics.md`. Not yet run on the real
+  Snowflake account.
+- Milestone 5 (CI): workflow on the working branch. Its steps pass in a clean clone. It cannot pass on GitHub
+  until the owner publishes the release `data-2026-12-24` with `k12-raw-data.tar`.
+- Next: the owner publishes the data release and does the full Snowflake run, metrics included (Jan 3), on their
+  own computer. Then Milestone 6: dbt docs on GitHub Pages, governance charter, BI memo, going public (Jan 13).
 - Decisions are in `docs/decisions/`.
 - Snowflake trial ends 2027-01-04, before the project is due. All Snowflake work must finish by then.
-- Open: where CI gets its data.
