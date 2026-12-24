@@ -77,4 +77,4 @@ Entries under "My review" record my own review.
 - When I chose the tolerance, the question listed those four states as known exceptions. Only Nebraska is left.
 
 **My review**
-- [ ] Not reviewed yet
+- [x] Reviewed. No changes. 
