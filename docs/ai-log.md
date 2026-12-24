@@ -50,3 +50,12 @@ Entries under "My review" record my own review.
 
 **My review**
 - [x] Reviewed. No changes. 
+
+## 2026-12-24: First Snowflake run, and evidence for Milestone 3
+
+**What I did**
+- Set up Snowflake on my own computer and ran the dbt build: 71 of 71 passed in 16.42 seconds
+
+**Delegated**
+- Working out how Census calculates per-pupil spending and state totals. The assistant tested formulas from the
+  Census documentation against Census's published figures.

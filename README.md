@@ -2,7 +2,7 @@
 
 Public US school-district finance data, from source files to tested, documented metrics.
 
-**Status: Milestone 2 of 6 (dbt staging on DuckDB).** Marts, metrics, Snowflake and the docs site come next.
+**Status: Milestone 2 of 6 (dbt staging on DuckDB and Snowflake).** Marts, metrics and the docs site come next.
 
 ## What works today
 
@@ -40,8 +40,7 @@ uv run dbt build --project-dir dbt --profiles-dir dbt
 
 The database is `data/k12.duckdb`.
 
-The same models are written to run on Snowflake too: see [docs/snowflake.md](docs/snowflake.md). That has been
-tested only against an emulator so far.
+The same models and tests also pass on Snowflake (December 24, 2026): see [docs/snowflake.md](docs/snowflake.md).
 
 Python checks:
 
