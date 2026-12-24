@@ -1,0 +1,25 @@
+sources:
+  - name: urban
+    description: >
+      Urban Institute Education Data API, landed as text by k12-ingest. ODC-By 1.0.
+      Documentation: https://educationdata.urban.org/documentation/
+    schema: raw
+    config:
+      meta:
+        external_location: "read_parquet('{{ var('raw_data_dir') }}/{name}/*.parquet', union_by_name = true)"
+    tables:
+      - name: urban_district_directory
+        description: CCD district directory, one row per district and school year (year = fall).
+        columns:
+          - name: leaid
+            data_tests: [not_null]
+      - name: urban_district_enrollment_race
+        description: CCD enrollment, one row per district, school year and race. Race 99 is the total.
+        columns:
+          - name: leaid
+            data_tests: [not_null]
+      - name: urban_district_poverty
+        description: Census SAIPE school-age poverty estimates, one row per district and year.
+        columns:
+          - name: leaid
+            data_tests: [not_null]

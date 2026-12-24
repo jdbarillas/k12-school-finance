@@ -13,9 +13,14 @@ dependencies = [
 
 [project.scripts]
 k12-ingest = "k12_ingest.cli:main"
+k12-load-snowflake = "k12_ingest.snowflake_load:main"
 
 [dependency-groups]
 dev = ["mypy>=1.13", "pytest>=8", "ruff>=0.8"]
+dbt = ["dbt-core~=1.12.0", "dbt-duckdb~=1.12.0", "dbt-snowflake~=1.12.0", "snowflake-connector-python>=5"]
+
+[tool.uv]
+default-groups = ["dev", "dbt"]
 
 [build-system]
 requires = ["hatchling"]

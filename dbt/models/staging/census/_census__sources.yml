@@ -1,0 +1,25 @@
+sources:
+  - name: census
+    description: >
+      Census Bureau Annual Survey of School System Finances, landed as text by k12-ingest.
+      Record layout: https://www2.census.gov/programs-surveys/school-finances/tables/2024/secondary-education-finance/school24doc.docx
+    schema: raw
+    config:
+      meta:
+        external_location: "read_parquet('{{ var('raw_data_dir') }}/{name}/*.parquet', union_by_name = true)"
+    tables:
+      - name: census_district_finance
+        description: Individual unit tables, one row per school system and fiscal year. Thousands of dollars.
+        columns:
+          - name: ncesid
+            data_tests: [not_null]
+      - name: census_district_flags
+        description: Data item flags, one row per school system and fiscal year.
+        columns:
+          - name: ncesid
+            data_tests: [not_null]
+      - name: census_state_totals
+        description: Summary Table 1, one row per state plus a United States row. Thousands of dollars.
+        columns:
+          - name: geographic_area
+            data_tests: [not_null]

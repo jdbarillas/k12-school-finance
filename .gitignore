@@ -1,6 +1,7 @@
 # Secrets
 .env
-profiles.yml
+# dbt/profiles.yml is committed: it reads every credential from environment variables.
+/profiles.yml
 *.p8
 *.pem
 
@@ -19,4 +20,5 @@ __pycache__/
 # dbt
 target/
 dbt_packages/
+.user.yml
 logs/

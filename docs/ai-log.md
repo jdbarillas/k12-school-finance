@@ -29,3 +29,24 @@ Entries under "My review" record my own review.
 
 **My review**
 - [x] Read every file in the pull request. Asked for beginner-friendly comments in the Python code.
+
+## 2026-12-24: Milestone 2 (dbt staging)
+
+**Delegated**
+- Profiling the landed data and drafting the staging models, tests and decision record
+- The Snowflake load script and setup guide. The assistant tested them against the `fakesnow` emulator only.
+  It has no access to my Snowflake account.
+
+**What I decided**
+- Zero enrollment becomes null only where Census flags it as missing or not applicable
+- All-zero race counts become null, with a flag column
+- Dollar amounts are whole dollars
+
+**What the assistant got wrong, and how it was caught**
+- Its Milestone 1 notes said some NCES IDs were missing. Profiling showed they are non-standard IDs, and
+  the notes were corrected.
+- Its first dbt commit included `dbt/.user.yml`, a random ID dbt creates on each machine. It was removed
+  and ignored in the next commit.
+
+**My review**
+- [x] Reviewed. No changes. 

@@ -1,0 +1,77 @@
+models:
+  - name: stg_urban__district_directory
+    description: District characteristics from the Common Core of Data, one row per district and fiscal year.
+    columns:
+      - name: district_year_id
+        description: Fiscal year and NCES district ID.
+        data_tests: [unique, not_null]
+      - name: fiscal_year
+        description: Urban's school year plus one, to match Census.
+      - name: state_fips
+        description: Includes territories and the Bureau of Indian Education, which the Census survey does not cover.
+        data_tests: [not_null]
+      - name: agency_type_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('agency_types'), field: agency_type_code}
+      - name: locale_code
+        data_tests:
+          - relationships:
+              arguments: {to: ref('locales'), field: locale_code}
+      - name: special_education_students
+        description: Null where the source is missing or not applicable (codes -1 and -2).
+
+  - name: stg_urban__district_enrollment_race
+    description: Fall enrollment by race, one row per district, fiscal year and race.
+    columns:
+      - name: district_year_race_id
+        data_tests: [unique, not_null]
+      - name: race_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('races'), field: race_code}
+      - name: enrollment
+        description: Null when is_race_missing. The source publishes 0 in those cases.
+      - name: district_enrollment
+        description: The district's published total. Races can add up to less than this.
+      - name: is_race_missing
+        description: True when every race is 0 but the district's total is above 0 or missing.
+        data_tests: [not_null]
+
+  - name: stg_urban__district_poverty
+    description: SAIPE school-age poverty estimates, one row per district and SAIPE year.
+    columns:
+      - name: district_saipe_year_id
+        data_tests: [unique, not_null]
+      - name: school_age_population
+        description: People aged 5-17 living in the district, including those not in its schools.
+        data_tests: [not_null]
+      - name: school_age_population_in_poverty
+        data_tests: [not_null]
+
+unit_tests:
+  - name: all_zero_races_are_missing_unless_total_is_zero
+    model: stg_urban__district_enrollment_race
+    given:
+      # SQL format, because dbt cannot look up the columns of a source that is a Parquet file.
+      - input: source('urban', 'urban_district_enrollment_race')
+        format: sql
+        rows: |
+          select '2022' as year, '0000001' as leaid, '1' as race, '0' as enrollment
+          union all select '2022', '0000001', '99', '500'
+          union all select '2022', '0000002', '1', '0'
+          union all select '2022', '0000002', '99', null
+          union all select '2022', '0000003', '1', '0'
+          union all select '2022', '0000003', '99', '0'
+          union all select '2022', '0000004', '1', '0'
+          union all select '2022', '0000004', '2', '30'
+          union all select '2022', '0000004', '99', '30'
+    expect:
+      rows:
+        - {nces_district_id: '0000001', race_code: 1, enrollment: null, is_race_missing: true}
+        - {nces_district_id: '0000002', race_code: 1, enrollment: null, is_race_missing: true}
+        - {nces_district_id: '0000003', race_code: 1, enrollment: 0, is_race_missing: false}
+        - {nces_district_id: '0000004', race_code: 1, enrollment: 0, is_race_missing: false}
+        - {nces_district_id: '0000004', race_code: 2, enrollment: 30, is_race_missing: false}

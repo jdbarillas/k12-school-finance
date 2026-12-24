@@ -1,0 +1,32 @@
+seeds:
+  - name: states
+    description: 50 states and DC. https://www.census.gov/library/reference/code-lists/ansi.html
+    config:
+      column_types: {state_fips: varchar(2)}
+    columns:
+      - name: state_fips
+        data_tests: [unique, not_null]
+      - name: state_name
+        data_tests: [unique, not_null]
+  - name: school_levels
+    description: Census SCHLEV codes, from the FY2024 technical documentation (school24doc.docx).
+    config:
+      column_types: {school_level_code: varchar(2)}
+    columns:
+      - name: school_level_code
+        data_tests: [unique, not_null]
+  - name: agency_types
+    description: Urban codebook. https://educationdata.urban.org/api/v1/api-values/?format_name=agency_type
+    columns:
+      - name: agency_type_code
+        data_tests: [unique, not_null]
+  - name: races
+    description: Urban codebook. https://educationdata.urban.org/api/v1/api-values/?format_name=race
+    columns:
+      - name: race_code
+        data_tests: [unique, not_null]
+  - name: locales
+    description: Urban codebook. https://educationdata.urban.org/api/v1/api-values/?format_name=urban_centric_locale
+    columns:
+      - name: locale_code
+        data_tests: [unique, not_null]
