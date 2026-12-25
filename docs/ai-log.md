@@ -127,3 +127,15 @@ Entries under "My review" record my own review.
 
 **My review**
 - [x] Reviewed, no changes.
+
+## 2026-12-25: Project guide
+
+**Delegated**
+- A guide to what each part of the project does and why each language and tool is used. I asked whether we needed
+  one.
+
+**What I decided**
+- Airflow, Databricks and Terraform stay out of scope, listed as possible next steps
+
+**My review**
+- [ ] Not reviewed yet
