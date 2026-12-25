@@ -53,7 +53,7 @@ The owner must be able to defend every choice in an interview.
   Snowflake account.
 - Milestone 5 (CI): merged. It reads the raw data from the release `data-2026-12-24`. Passes on pull requests
   and on `main`.
-- Milestone 6 (docs site, charter, BI memo, license): on the working branch. The publish job in
+- Milestone 6 (docs site, charter, BI memo, license): merged. The publish job in
   `.github/workflows/ci.yml` is skipped while the repository is private, so it is untested.
 - Next, in order: the owner's full Snowflake run, metrics included (Jan 3), then add its result to the README;
   go public (Jan 13): old-commit cleanup, Pages set to "GitHub Actions", a branch rule on `main`, run CI by hand
