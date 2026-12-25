@@ -1,10 +1,43 @@
 # K-12 School Finance Pipeline
 
-Public US school-district finance data, from source files to tested, documented metrics.
+[![CI](https://github.com/jdbarillas/k12-school-finance/actions/workflows/ci.yml/badge.svg)](https://github.com/jdbarillas/k12-school-finance/actions/workflows/ci.yml)
 
-**Status: Milestone 5 of 6 (continuous integration).** The docs site comes next.
+Public finance data for about 14,000 US school systems a year, from source files to tested, documented metrics.
 
-## What works today
+- **Trustworthy:** summed districts match the state totals Census publishes in 1,779 of 1,780 comparisons.
+- **Defined once:** eight metrics, such as per-pupil spending, live in dbt and give every tool the same answer.
+- **Tested on every change:** CI builds the whole project on the full data in under a minute.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  census[Census Excel files] --> ingest
+  urban[Education Data Portal API] --> ingest
+  ingest["Python ingestion<br>k12-ingest"] --> raw["Raw Parquet<br>all text, unchanged"]
+  raw --> db[("DuckDB<br>or Snowflake")]
+  subgraph dbt
+    staging["Staging<br>types, units, missing values"] --> marts["Marts<br>contracts, reconciliation"]
+    marts --> metrics["Metrics<br>MetricFlow"]
+  end
+  db --> staging
+  marts --> site[Docs site]
+```
+
+DuckDB is the default: free, local and used by CI. The same dbt models target Snowflake.
+
+## Read more
+
+| Document | What it covers |
+|---|---|
+| [Docs site](https://jdbarillas.github.io/k12-school-finance/) | Every table and column, and how they connect |
+| [Metric dictionary](docs/metrics.md) | What each metric means and how to query it |
+| [Design decisions](docs/decisions) | Choices, tradeoffs and evidence for each milestone |
+| [Governance charter](docs/governance-charter.md) | Who decides what, and the rules the data follows |
+| [BI platform memo](docs/bi-platform-memo.md) | Which BI tool would suit a small finance team |
+| [AI log](docs/ai-log.md) | What was delegated to an AI assistant, and what the owner decided and reviewed |
+
+## Data
 
 `k12-ingest` lands seven tables as Parquet for fiscal years 2020-2024:
 
@@ -102,8 +135,6 @@ uv run --env-file duckdb.env mf query --metrics current_spending_per_pupil,feder
   race group. The dbt models set these to null and mark them with `is_race_missing`.
 - **Raw files are untouched text**, including symbols such as `(X)` (not applicable).
 
-Design choices and their tradeoffs are in [docs/decisions](docs/decisions).
-
 ## Attribution
 
 - U.S. Census Bureau, Annual Survey of School System Finances. Census is the source of the original
@@ -111,5 +142,9 @@ Design choices and their tradeoffs are in [docs/decisions](docs/decisions).
 - Common Core of Data and Small Area Income and Poverty Estimates, via the Education Data Portal, Urban
   Institute, accessed December 24, 2026, <https://educationdata.urban.org/documentation/>, made available
   under the ODC Attribution License.
+
+## License
+
+The code is under the [MIT license](LICENSE). The data keeps its sources' terms.
 
 This is a personal project using only public data.
