@@ -82,7 +82,8 @@ uv run dbt build --project-dir dbt --profiles-dir dbt
 
 The database is `data/k12.duckdb`.
 
-The staging models also pass on Snowflake (December 24, 2026). The marts and metrics have not run there yet: see [docs/snowflake.md](docs/snowflake.md).
+The whole project also passes on Snowflake: all 98 dbt steps, and a metric query that gave the expected FY2024 values
+(the owner's run, December 24, 2026). To run it yourself, see [docs/snowflake.md](docs/snowflake.md).
 
 Python checks:
 

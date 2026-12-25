@@ -51,7 +51,7 @@ calculation happens in SQL, where it can be reviewed and tested.
 | **Parquet** | Stores the raw files | Small, keeps column names, and both databases can read it | Not readable in a text editor |
 | **dbt Core** | Runs the SQL in order, tests it, documents it | Tests and documentation sit beside the models | Another layer to learn on top of SQL |
 | **DuckDB** | The default database | Free, no account, and builds the project in seconds | One computer, not a shared service |
-| **Snowflake** | The cloud database | The same models can run on a shared warehouse. See the [README](../README.md) for what has run there so far | Costs credits, and needs its own testing |
+| **Snowflake** | The cloud database | The same models and tests pass on a shared warehouse | Costs credits, and needs its own testing |
 | **MetricFlow** | Calculates the metrics | One definition for each metric, for any grouping | Business tools need extra setup to use it |
 | **GitHub Actions** | Runs the checks | Built into GitHub, next to the code | Tests DuckDB only |
 
