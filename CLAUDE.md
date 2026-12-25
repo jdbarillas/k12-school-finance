@@ -48,15 +48,14 @@ The owner must be able to defend every choice in an interview.
 - Milestone 2 (dbt staging): merged. Passes on DuckDB, and on Snowflake in the owner's run of 2026-12-24
   (`PASS=71`, 16.42 s).
 - `data/` is gitignored. A new workspace needs the release file, or must rerun ingestion (about 75 minutes).
-- Milestone 3 (marts, contracts, reconciliation): merged. Not yet run on the real Snowflake account.
-- Milestone 4 (semantic layer): merged. `PASS=98`. Definitions are in `docs/metrics.md`. Not yet run on the real
-  Snowflake account.
+- Milestone 3 (marts, contracts, reconciliation): merged.
+- Milestone 4 (semantic layer): merged. `PASS=98`. Definitions are in `docs/metrics.md`.
+- Full Snowflake run: done by the owner on 2026-12-24. `PASS=98`, and the FY2024 metric values matched.
 - Milestone 5 (CI): merged. It reads the raw data from the release `data-2026-12-24`. Passes on pull requests
   and on `main`.
-- Milestone 6 (docs site, charter, BI memo, license): on the working branch. The publish job in
+- Milestone 6 (docs site, charter, BI memo, license): merged. The publish job in
   `.github/workflows/ci.yml` is skipped while the repository is private, so it is untested.
-- Next, in order: the owner's full Snowflake run, metrics included (Jan 3), then add its result to the README;
-  go public (Jan 13): old-commit cleanup, Pages set to "GitHub Actions", a branch rule on `main`, run CI by hand
-  to publish the site.
+- Next: go public (Jan 13). In order: old-commit cleanup, make the repository public, set Pages to "GitHub
+  Actions", add a branch rule on `main`, run CI by hand to publish the site.
 - Decisions are in `docs/decisions/`.
-- Snowflake trial ends 2027-01-04, before the project is due. All Snowflake work must finish by then.
+- Snowflake trial ends 2027-01-04. No Snowflake work is left.

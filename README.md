@@ -31,6 +31,7 @@ DuckDB is the default: free, local and used by CI. The same dbt models target Sn
 | Document | What it covers |
 |---|---|
 | [Docs site](https://jdbarillas.github.io/k12-school-finance/) | Every table and column, and how they connect |
+| [Project guide](docs/project-guide.md) | What each part does, why each language and tool is used, and a glossary |
 | [Metric dictionary](docs/metrics.md) | What each metric means and how to query it |
 | [Design decisions](docs/decisions) | Choices, tradeoffs and evidence for each milestone |
 | [Governance charter](docs/governance-charter.md) | Who decides what, and the rules the data follows |
@@ -81,7 +82,8 @@ uv run dbt build --project-dir dbt --profiles-dir dbt
 
 The database is `data/k12.duckdb`.
 
-The staging models also pass on Snowflake (December 24, 2026). The marts and metrics have not run there yet: see [docs/snowflake.md](docs/snowflake.md).
+The whole project also passes on Snowflake: all 98 dbt steps, and a metric query that gave the expected FY2024 values
+(the owner's run, December 24, 2026). To run it yourself, see [docs/snowflake.md](docs/snowflake.md).
 
 Python checks:
 

@@ -25,8 +25,9 @@ Date: 2026-12-24. Status: accepted for Milestone 4.
 - All 8 metrics equal SQL written separately against the raw files, for all 255 state-years and all 70,524
   district-years, including where values are blank.
 - `mf validate-configs` reports 0 errors and 0 warnings.
-- The same query gives the same answers on DuckDB and on the `fakesnow` emulator. Not yet run on a real
-  Snowflake account.
+- The same query gives the same answers on DuckDB and on the `fakesnow` emulator.
+- On a real Snowflake account, the owner's run of 2026-12-24 passed all 98 dbt steps. A query of per-pupil
+  spending and the federal revenue share gave the expected FY2024 values. The other metrics were not queried there.
 
 ## Sources
 

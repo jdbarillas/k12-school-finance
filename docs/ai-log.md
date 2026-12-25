@@ -127,3 +127,19 @@ Entries under "My review" record my own review.
 
 **My review**
 - [x] Reviewed, no changes.
+
+## 2026-12-24: Project guide and full Snowflake run
+
+**Delegated**
+- A guide to what each part of the project does and why each language and tool is used, with a glossary. Both
+  were my ideas.
+
+**What I decided**
+- Airflow, Databricks and Terraform stay out of scope, listed as possible next steps
+
+**What I ran**
+- The full project on my own Snowflake account, using the release data. All 98 dbt steps passed, and the metric
+  query gave the expected values.
+
+**My review**
+- [x] Reviewed, no change.
