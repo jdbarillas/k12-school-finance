@@ -131,8 +131,8 @@ Entries under "My review" record my own review.
 ## 2026-12-24: Project guide and full Snowflake run
 
 **Delegated**
-- A guide to what each part of the project does and why each language and tool is used. I asked whether we needed
-  one.
+- A guide to what each part of the project does and why each language and tool is used, with a glossary. Both
+  were my ideas.
 
 **What I decided**
 - Airflow, Databricks and Terraform stay out of scope, listed as possible next steps

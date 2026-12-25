@@ -1,7 +1,8 @@
 # Project guide
 
 What each part of this project does, which language or tool it uses, and why. For the evidence behind a choice,
-see the [design decisions](decisions).
+see the [design decisions](decisions). For terms such as "semantic layer" or "SAIPE", see the
+[glossary](#glossary).
 
 ## The short version
 
@@ -85,3 +86,34 @@ students count as much as Los Angeles.
 | **R** | There is no statistical modeling here, and Python and SQL cover the rest | An analysis built on these tables |
 
 These are possible next steps, not gaps in what the project set out to do.
+
+## Glossary
+
+**Data terms**
+
+| Term | Meaning |
+|---|---|
+| **Semantic layer** | One shared place where metrics are defined, so every tool calculates them the same way |
+| **Staging** | The first cleaning step: one tidy version of each source table, with nothing combined yet |
+| **Mart** | A final table, ready for reports and analysis |
+| **Fact and dimension** | A fact table (`fct_`) holds measurements, such as spending. A dimension table (`dim_`) describes things, such as districts |
+| **Grain** | What one row stands for, such as one district in one year |
+| **Data contract** | A promise about a table's columns and types. The build fails if the table breaks it |
+| **Reconciliation** | Checking that our totals agree with the ones the source publishes |
+| **CI (continuous integration)** | Automatic checks that run on every proposed change |
+
+**School finance terms**
+
+| Term | Meaning |
+|---|---|
+| **Current spending** | Day-to-day costs such as salaries and supplies. Leaves out construction, equipment and debt payments |
+| **Per-pupil spending** | Current spending divided by enrollment, after leaving out the items in "Follow one number" above |
+| **Fiscal year (FY)** | Named for the year it ends. FY2024 covers the 2023-24 school year |
+| **School system** | Census's term for a government body responsible for public education, usually a school district. Some have no students, such as those that only collect taxes for other systems |
+| **NCES ID** | The seven-character code the National Center for Education Statistics gives each district. It links the sources in this project |
+| **CCD** | Common Core of Data, the federal directory and enrollment data for public schools |
+| **SAIPE** | Small Area Income and Poverty Estimates, the Census Bureau's yearly poverty estimates, used here for school districts |
+
+Sources: [Census survey documentation](https://www2.census.gov/programs-surveys/school-finances/technical-documentation/complete-technical-documentation/2024/school24doc.docx),
+[Census school finance glossary](https://www.census.gov/programs-surveys/school-finances/about/glossary.html),
+[SAIPE](https://www.census.gov/programs-surveys/saipe.html), [CCD](https://nces.ed.gov/ccd/).

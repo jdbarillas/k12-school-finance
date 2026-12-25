@@ -31,7 +31,7 @@ DuckDB is the default: free, local and used by CI. The same dbt models target Sn
 | Document | What it covers |
 |---|---|
 | [Docs site](https://jdbarillas.github.io/k12-school-finance/) | Every table and column, and how they connect |
-| [Project guide](docs/project-guide.md) | What each part does, and why each language and tool is used |
+| [Project guide](docs/project-guide.md) | What each part does, why each language and tool is used, and a glossary |
 | [Metric dictionary](docs/metrics.md) | What each metric means and how to query it |
 | [Design decisions](docs/decisions) | Choices, tradeoffs and evidence for each milestone |
 | [Governance charter](docs/governance-charter.md) | Who decides what, and the rules the data follows |
