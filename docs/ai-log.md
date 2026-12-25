@@ -161,4 +161,4 @@ Entries under "My review" record my own review.
   anything.
 
 **My review**
-- [ ] Not reviewed yet
+- [x] Reviewed, no changes.
