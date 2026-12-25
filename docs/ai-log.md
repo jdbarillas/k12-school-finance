@@ -142,4 +142,4 @@ Entries under "My review" record my own review.
   query gave the expected values.
 
 **My review**
-- [ ] Not reviewed yet
+- [x] Reviewed, no change.
