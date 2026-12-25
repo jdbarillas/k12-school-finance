@@ -143,3 +143,22 @@ Entries under "My review" record my own review.
 
 **My review**
 - [x] Reviewed, no change.
+
+## 2026-12-25: Going public
+
+**Delegated**
+- Copying the clean history to a new repository, and checking it for credentials and personal data
+
+**What I decided**
+- Publish a clean copy and keep the original private, instead of waiting for GitHub Support
+
+**What I did**
+- Created the new repository, published the data release, made the repository public, turned on the docs site and
+  protected `main`
+
+**What the assistant got wrong, and how it was caught**
+- It pointed me to a GitHub Support form that deletes whole repositories. I showed it the form before submitting
+  anything.
+
+**My review**
+- [x] Reviewed, no changes.

@@ -27,7 +27,8 @@ automated checks are the substitute.
    Every exception is listed with a reason. A new gap, or a listed one that no longer applies, fails the build.
 5. **Table structure is a contract.** The four main marts have fixed columns and types. An unplanned change fails
    the build.
-6. **Every change is tested.** Each pull request runs the full build on the full data.
+6. **Every change is tested.** Each pull request runs the full build on the full data. GitHub blocks merging into
+   `main` if a check fails.
 7. **Data versions are fixed.** CI uses a dated file with a checksum. Newer data arrives through a pull request.
 
 ## Privacy, access and licensing
@@ -41,6 +42,3 @@ automated checks are the substitute.
 
 The owner checks Census and the Education Data Portal for new years and corrections once a year, and updates this
 charter when a rule changes.
-
-**Known gap:** GitHub does not yet block a merge when a check fails. A branch rule on `main` is planned for when
-the repository becomes public.

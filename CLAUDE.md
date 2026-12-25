@@ -53,9 +53,11 @@ The owner must be able to defend every choice in an interview.
 - Full Snowflake run: done by the owner on 2026-12-24. `PASS=98`, and the FY2024 metric values matched.
 - Milestone 5 (CI): merged. It reads the raw data from the release `data-2026-12-24`. Passes on pull requests
   and on `main`.
-- Milestone 6 (docs site, charter, BI memo, license): merged. The publish job in
-  `.github/workflows/ci.yml` is skipped while the repository is private, so it is untested.
-- Next: go public (Jan 13). In order: old-commit cleanup, make the repository public, set Pages to "GitHub
-  Actions", add a branch rule on `main`, run CI by hand to publish the site.
+- Milestone 6 (docs site, charter, BI memo, license): merged.
+- Public since 2026-12-25: <https://github.com/jdbarillas/k12-school-finance>. It is a clean copy. The original,
+  with pull requests 1-7, is the private `k12-school-finance-archive`. Never push from the archive or make it public.
+- CI publishes the docs site from `main`: <https://jdbarillas.github.io/k12-school-finance/>. `main` only changes
+  through a pull request with both test jobs passing.
+- Next: nothing required. Possible next steps are in `docs/project-guide.md`.
 - Decisions are in `docs/decisions/`.
 - Snowflake trial ends 2027-01-04. No Snowflake work is left.

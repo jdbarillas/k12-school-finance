@@ -20,6 +20,14 @@ Date: 2026-12-24. Status: accepted for Milestone 6.
 | Published only from `main`, and only when the repository is public | GitHub Pages needs a public repository on the free plan | The publish step cannot be tested before then |
 | Only the publish job can write to Pages | The jobs that run project code stay read-only | A separate job |
 
+## Going public (2026-12-25)
+
+- The project was published from a clean copy of the repository, to leave behind an early commit that contained
+  personal data. The commit history is otherwise the same. Pull requests 1-7, which commit titles mention, are in
+  the private original.
+- `main` is protected: changes need a pull request, and both test jobs must pass. No approval is required, because
+  the only owner cannot approve their own pull requests.
+
 ## Sources
 
 [dbt docs command](https://docs.getdbt.com/reference/commands/cmd-docs),
