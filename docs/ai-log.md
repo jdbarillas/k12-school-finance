@@ -126,4 +126,4 @@ Entries under "My review" record my own review.
   because the assistant could not open those pages.
 
 **My review**
-- [ ] Not reviewed yet
+- [x] Reviewed, no changes.
